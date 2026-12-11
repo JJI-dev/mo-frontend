@@ -27,19 +27,19 @@ export default function ProjectQuestPage() {
   if (done) {
     return (
       <>
-        <div style={{ minHeight: '100vh', background: '#000', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <div style={{ minHeight: '100vh', background: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
           <div style={{ textAlign: 'center' }}>
             <div style={{
               width: 64, height: 64, borderRadius: '50%', margin: '0 auto 24px',
-              background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.1)',
+              background: 'rgba(0,0,0,0.06)', border: '1px solid rgba(0,0,0,0.1)',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
             }}>
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                <path d="M5 12L10 17L19 8" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                <path d="M5 12L10 17L19 8" stroke="black" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
               </svg>
             </div>
-            <h2 style={{ fontSize: 32, fontWeight: 800, letterSpacing: '-0.04em', color: '#fff', marginBottom: 12 }}>감사합니다!</h2>
-            <p style={{ fontSize: 14, color: 'rgba(255,255,255,0.45)', letterSpacing: '-0.02em' }}>빠른 시일 내에 연락드리겠습니다.</p>
+            <h2 style={{ fontSize: 32, fontWeight: 800, letterSpacing: '-0.04em', color: '#000', marginBottom: 12 }}>감사합니다!</h2>
+            <p style={{ fontSize: 14, color: 'rgba(0,0,0,0.45)', letterSpacing: '-0.02em' }}>빠른 시일 내에 연락드리겠습니다.</p>
           </div>
         </div>
         <Footer />
@@ -67,7 +67,7 @@ export default function ProjectQuestPage() {
             <div
               key={i}
               className="quest-step-bar"
-              style={{ background: i <= step ? '#fff' : 'rgba(255,255,255,0.15)' }}
+              style={{ background: i <= step ? '#000' : 'rgba(0,0,0,0.15)' }}
             />
           ))}
         </div>
@@ -101,7 +101,7 @@ export default function ProjectQuestPage() {
                 {b}
                 {budget === b && (
                   <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-                    <path d="M2 7L6 11L12 3" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                    <path d="M2 7L6 11L12 3" stroke="black" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
                   </svg>
                 )}
               </button>
@@ -121,7 +121,7 @@ export default function ProjectQuestPage() {
                 {t}
                 {timeline === t && (
                   <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-                    <path d="M2 7L6 11L12 3" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                    <path d="M2 7L6 11L12 3" stroke="black" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
                   </svg>
                 )}
               </button>

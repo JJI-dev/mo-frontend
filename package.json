@@ -3,13 +3,16 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "jji-dev next dev --webpack -H 127.0.0.1 -p 3005",
+    "ui:update": "npm uninstall @jji/ui && npm install github:JJI-dev/JJI-ui#semver:^0",
+    "dev:turbo": "next dev -H 127.0.0.1 -p 3005",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
     "postbuild": "next-sitemap"
   },
   "dependencies": {
+    "@jji/ui": "github:JJI-dev/JJI-ui#semver:^0",
     "gray-matter": "^4.0.3",
     "next": "16.0.10",
     "next-mdx-remote": "^6.0.0",
