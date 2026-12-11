@@ -43,9 +43,9 @@ function PawMark() {
   )
 }
 
-function Thumb({ src, cls }: { src?: string; cls: string }) {
+function Thumb({ src, cls, color }: { src?: string; cls: string; color?: string }) {
   return (
-    <div className={'bb-th ' + cls}>
+    <div className={'bb-th ' + cls} style={!src && color ? { background: color } : undefined}>
       {src && (
         // eslint-disable-next-line @next/next/no-img-element
         <img src={src} alt="" className="wk-img"
@@ -98,7 +98,7 @@ function Board() {
       {list.length === 0 && <p className="wk-empty">해당 카테고리의 글이 없습니다</p>}
       {feat && (
         <Link href={`/blog/${feat.slug}`} className="bb-feat" data-cursor="Read">
-          <Thumb src={feat.thumbnail} cls="bb-feat-img" />
+          <Thumb src={feat.thumbnail} cls="bb-feat-img" color={feat.color} />
           <div className="bb-feat-meta">
             <p className="bb-meta"><span>Latest</span>{feat.category}  ·  {formatDate(feat.date)}</p>
             <h2 className="bb-feat-title">{feat.title}</h2>
@@ -116,7 +116,7 @@ function Board() {
       <div className="bb-grid">
         {rest.map((post, i) => (
           <Link key={post.slug} href={`/blog/${post.slug}`} data-cursor="Read" className="bb-card" style={{ animationDelay: `${i * 0.06}s` }}>
-            <Thumb src={post.thumbnail} cls="bb-card-img" />
+            <Thumb src={post.thumbnail} cls="bb-card-img" color={post.color} />
             <p className="bb-meta"><span>({String(i + 2).padStart(2, '0')})</span>{post.category}  ·  {formatDate(post.date)}</p>
             <p className="bb-title">{post.title}</p>
           </Link>

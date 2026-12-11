@@ -226,11 +226,18 @@ html.wl-snap { scroll-snap-type: y mandatory; }
   position: fixed; left: 0; top: 0; z-index: 400; pointer-events: none;
   margin: -46px 0 0 -46px; width: 92px; height: 92px; border-radius: 50%;
   display: flex; align-items: center; justify-content: center; text-align: center;
-  background: rgba(17,17,17,.88); color: #fff; backdrop-filter: blur(6px);
+  background: #1a1a1a; color: #fff;
   font-family: var(--f-zal); font-size: 12px; letter-spacing: var(--tr); line-height: 1.15; padding: 0 14px;
   opacity: 0; scale: .4; transition: opacity .25s, scale .35s cubic-bezier(.34,1.56,.64,1);
 }
 .wk-cursor.on { opacity: 1; scale: 1; }
+/* 쥐 귀 — 머리 위쪽에 작은 귀 두 개(안쪽 귀는 살짝 밝게) */
+.wk-cursor::before, .wk-cursor::after {
+  content: ''; position: absolute; top: -10px; width: 36px; height: 36px; border-radius: 50%;
+  background: radial-gradient(circle at 50% 55%, #4a4a4a 0 38%, #1a1a1a 40%); z-index: -1;
+}
+.wk-cursor::before { left: 2px; rotate: -18deg; }
+.wk-cursor::after { right: 2px; rotate: 18deg; }
 html.has-cursor-label .cursor-dot, html.has-cursor-label .cursor-ring { opacity: 0 !important; }
 .wl-thumbs {
   position: absolute; left: 2.35vw; top: 50%; transform: translateY(-40%); z-index: 3;
@@ -245,8 +252,10 @@ html.has-cursor-label .cursor-dot, html.has-cursor-label .cursor-ring { opacity:
 
 /* ── Work : GRID ─────────────────────────────────── */
 .wg-root { padding: 150px 4.2vw 0; --iw: 33vw; --ih: calc(var(--iw) / 1.43); }
-.wg-head { display: flex; align-items: flex-end; gap: 3vw; margin-bottom: 6vw; }
-.wg-year { font-family: var(--f-zal); font-weight: 300; font-size: clamp(80px, 10.5vw, 220px); line-height: .78; letter-spacing: -0.05em; }
+/* Blog·Work GRID 카테고리 시작 위치를 맞춤: 왼쪽 요소(숫자/발자국) 폭 = --head-lead, 간격 = --head-gap */
+:root { --head-lead: clamp(110px, 11vw, 210px); --head-gap: 3vw; }
+.wg-head { display: flex; align-items: flex-end; gap: var(--head-gap); margin-bottom: 6vw; }
+.wg-year { min-width: var(--head-lead); flex-shrink: 0; font-family: var(--f-zal); font-weight: 300; font-size: clamp(80px, 10.5vw, 220px); line-height: .78; letter-spacing: -0.05em; }
 .wg-cats { display: flex; flex-wrap: wrap; gap: 6px 1.5vw; padding-bottom: .4vw; }
 .wg-cat {
   font-family: var(--f-zal); font-weight: 300; font-size: clamp(14px, 1vw, 20px); letter-spacing: var(--tr);
@@ -288,9 +297,9 @@ html.has-cursor-label .cursor-dot, html.has-cursor-label .cursor-ring { opacity:
 }
 
 /* ── Blog ────────────────────────────────────────── */
-.bb-root { padding: 110px 4vw 200px; }
-.bb-head { display: flex; align-items: flex-end; gap: 6vw; margin-bottom: 6vw; }
-.bb-mark { width: clamp(110px, 11vw, 210px); height: auto; color: #000; flex-shrink: 0; overflow: visible; }
+.bb-root { padding: 110px 4.2vw 200px; }
+.bb-head { display: flex; align-items: flex-end; gap: var(--head-gap); margin-bottom: 6vw; }
+.bb-mark { width: var(--head-lead); height: auto; color: #000; flex-shrink: 0; overflow: visible; }
 /* 발자국 하나씩 콕 → 머무름 → 찍힌 순서대로 사라짐 */
 .bb-paw { fill: currentColor; transform-box: fill-box; transform-origin: center; opacity: 0; animation: bbPaw 7s cubic-bezier(.34,1.56,.64,1) infinite; }
 @keyframes bbPaw {
