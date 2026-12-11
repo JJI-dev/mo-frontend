@@ -231,13 +231,13 @@ html.wl-snap { scroll-snap-type: y mandatory; }
   opacity: 0; scale: .4; transition: opacity .25s, scale .35s cubic-bezier(.34,1.56,.64,1);
 }
 .wk-cursor.on { opacity: 1; scale: 1; }
-/* 쥐 귀 — 머리 위쪽에 작은 귀 두 개(안쪽 귀는 살짝 밝게) */
+/* 쥐 귀 — ne 쥐 머리(MouseHead)와 같은 비율: 큰 귀 + 상대적으로 작은 얼굴 */
 .wk-cursor::before, .wk-cursor::after {
-  content: ''; position: absolute; top: -10px; width: 36px; height: 36px; border-radius: 50%;
-  background: radial-gradient(circle at 50% 55%, #4a4a4a 0 38%, #1a1a1a 40%); z-index: -1;
+  content: ''; position: absolute; top: -32px; width: 66px; height: 66px; border-radius: 50%;
+  background: #1a1a1a; z-index: -1;
 }
-.wk-cursor::before { left: 2px; rotate: -18deg; }
-.wk-cursor::after { right: 2px; rotate: 18deg; }
+.wk-cursor::before { left: -32px; }
+.wk-cursor::after { right: -32px; }
 html.has-cursor-label .cursor-dot, html.has-cursor-label .cursor-ring { opacity: 0 !important; }
 .wl-thumbs {
   position: absolute; left: 2.35vw; top: 50%; transform: translateY(-40%); z-index: 3;
