@@ -10,6 +10,7 @@
 */
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { P as LOGO } from '@/components/home/DoodleMotion'
+import { CopyEmail } from '@jji/ui'
 
 /* ─── 손그림 아이콘 (24 × 24, 선) ───────────────── */
 type Icon = 'nib' | 'cursor' | 'bolt' | 'phone' | 'cheese'
@@ -231,7 +232,7 @@ function Cta() {
         <span>Project<br />Request</span>
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 18L18 6M18 6H8M18 6v10" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
       </a>
-      <a className="ab-cta-mail" href="mailto:mo@jji.kr">mo@jji.kr</a>
+      <CopyEmail email="mo@jji.kr" className="ab-cta-mail" tip="above" />
     </section>
   )
 }
